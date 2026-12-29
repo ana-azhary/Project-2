@@ -1,4 +1,4 @@
-
+%
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -85,13 +85,47 @@
         .navbar {
             max-width: 960px;
             margin: 0 auto 16px auto;
-            display: flex;
-            gap: 10px;
-            background: white;
-            padding: 10px;
-            border-radius: 14px;
-            box-shadow: 0 4px 15px rgba(15, 41, 66, 0.08);
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 8px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(15, 41, 66, 0.08);
             border: 1px solid var(--slate-200);
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 10px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            background: var(--slate-50);
+            color: var(--slate-700);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: var(--teal-soft);
+            color: var(--teal-dark);
+            border-color: #99F6E4;
+            transform: translateY(-1px);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--navy), var(--teal-dark));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 6px 14px rgba(13, 148, 136, 0.28);
         }
 
         .nav-btn {
@@ -299,6 +333,56 @@
             box-shadow: 0 10px 25px rgba(0,0,0,0.2);
             display: none;
             z-index: 9999;
+        }
+
+        /* شبكة أيقونات التطبيقات (الหน้า الرابعة) */
+        .app-launcher-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 18px 14px;
+            margin-top: 18px;
+            margin-bottom: 12px;
+        }
+
+        .app-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--slate-800);
+            padding: 10px 6px;
+            border-radius: 18px;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .app-tile:hover {
+            transform: translateY(-4px);
+            background: var(--slate-50);
+        }
+
+        .app-icon-box {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            box-shadow: 0 8px 18px rgba(15, 41, 66, 0.16);
+            margin-bottom: 9px;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .app-name {
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.35;
+            color: var(--navy);
+            max-width: 118px;
+            word-break: break-word;
         }
 
         /* ส่วนหัว (Hero Banner) */
@@ -633,9 +717,13 @@
         /* Responsive มือถือ */
         @media (max-width: 768px) {
             body { padding: 10px; }
+            .navbar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px; }
+            .nav-btn { font-size: 0.88rem; padding: 10px 8px; white-space: normal; line-height: 1.3; }
             .content { padding: 24px 20px; }
             .roadmap { grid-template-columns: repeat(2, 1fr); padding: 18px; }
             .books-grid { grid-template-columns: 1fr; }
+            .app-launcher-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+            .app-icon-box { width: 64px; height: 64px; border-radius: 18px; font-size: 1.35rem; }
             .header-banner h1 { font-size: 1.9rem; }
         }
 
@@ -673,9 +761,10 @@
 
     <!-- شريط التنقل (Navbar) -->
     <nav class="navbar">
-        <button class="nav-btn active" onclick="switchTab('guide-tab', this)">📖 الدليل المنهجي والكتب</button>
-        <button class="nav-btn" onclick="switchTab('form-tab', this)">📝 نموذج التجميع والنسخ لـ DeepSeek</button>
-        <button class="nav-btn" onclick="switchTab('sites-tab', this)">🌐 المواقع الحديثية (25)</button>
+        <button class="nav-btn active" onclick="switchTab('guide-tab', this)">📖 الدليل والكتب</button>
+        <button class="nav-btn" onclick="switchTab('form-tab', this)">📝 نموذج DeepSeek</button>
+        <button class="nav-btn" onclick="switchTab('sites-tab', this)">🌐 المواقع (18)</button>
+        <button class="nav-btn" onclick="switchTab('apps-tab', this)">📱 التطبيقات</button>
     </nav>
 
     <!-- شريط التحكم العلوي (يُخفى عند الطباعة) -->
@@ -813,7 +902,7 @@
                             <span class="prompt-label">📋 نص الطلب (Prompt) لـ DeepSeek</span>
                             <button class="btn-copy" onclick="copyText(this, 'prompt-deepseek')">نسخ</button>
                         </div>
-                        <div class="prompt-text" id="prompt-deepseek">«اعمل تطبيقًا من حديثٍ ظُنَّ تفرُّده؛ يبدأ بالحديث وإسناده، ثم تحته أقوال العلماء في رجاله، ثم بعد ذلك المتابعة: يذكر الحديث وإسناد المتابعة وأقوال العلماء في رجال الإسناد الذين لم يُذكروا في الحديث الأول، وبيِّن بالتشجير العلاقة بين الأصل والمتابعة، وهكذا افعل لبقية المتابعات والشواهد حتى يكتمل، ثم قدّم تشجيرًا جامعًا وجدولًا منظمًا للجميع.»</div>
+                        <div class="prompt-text" id="prompt-deepseek">«اعمل تطبيقًا من حديثٍ ظُنَّ تفرُّده؛ يبدأ بالحديث الأصل وإسناده، ثم تحته أقوال العلماء في رجاله، ثم بعد ذلك المتابعات: يذكر الحديث وإسناد كل متابعة وأقوال العلماء في رجال الإسناد الذين لم يُذكروا في الحديث الأول، وبيِّن بالتشجير العلاقة بين الأصل والمتابعة، ثم بعد ذلك الشواهد: يذكر الحديث وإسناد كل شاهد وأقوال العلماء في رجاله الذين لم يُذكروا، وبيِّن بالتشجير العلاقة بين الأصل والشاهد، وهكذا حتى تكتمل جميع المتابعات والشواهد، ثم قدّم تشجيرًا جامعًا وجدولًا منظمًا للجميع.»</div>
                     </div>
                 </li>
             </ol>
@@ -1019,6 +1108,13 @@
                     <div class="step-icon">🌐</div>
                     <h2>دليل 25 موقعًا حديثيًا موثوقًا (اضغط لفتح الموقع في نافذة جديدة)</h2>
                 </div>
+        <!-- الصفحة الثالثة: دليل 18 موقعاً حديثياً موثوقاً -->
+        <div id="sites-tab" class="tab-panel">
+            <div class="content">
+                <div class="step-header" style="margin-top: 0;">
+                    <div class="step-icon">🌐</div>
+                    <h2>دليل 18 موقعًا حديثيًا موثوقًا (اضغط لفتح الموقع في نافذة جديدة)</h2>
+                </div>
                 <p style="color: var(--slate-700); margin-bottom: 18px;">
                     مجموعة منتقاة من أهم المواقع والمنصات الحقيقية المعتمدة في التخريج، وجمع الطرق، ودراسة الأسانيد، وتراجم الرواة، والشروح الحديثية:
                 </p>
@@ -1029,36 +1125,40 @@
                     <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">2. موقع حديث (موسوعة الحديث)</span><span class="book-desc">بحث شامل في الأحاديث مع موسوعة الرواة والأسانيد.</span><a class="link-pill" style="margin-top:8px;" href="https://hdith.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
                     <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">3. المكتبة الشاملة</span><span class="book-desc">أكبر مكتبة إلكترونية للبحث في أصول كتب الحديث والتخريج.</span><a class="link-pill" style="margin-top:8px;" href="https://shamela.ws" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
                     <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">4. الباحث الحديثي</span><span class="book-desc">محرك بحث سريع وميسّر للتحقق من الأحاديث ودرجاتها.</span><a class="link-pill" style="margin-top:8px;" href="https://sunnah.one" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">5. الجامع الكامل للحديث الصحيح</span><span class="book-desc">منصة تضم دواوين السنة وكتب التخريج والبحث المتقدم.</span><a class="link-pill" style="margin-top:8px;" href="https://www.jamiehadith.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">6. موسوعة الحديث (إسلام ويب)</span><span class="book-desc">عرض الكتب التسعة مع الشروح المعتمدة وتراجم الرواة.</span><a class="link-pill" style="margin-top:8px;" href="https://www.islamweb.net/ar/library/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">7. سنة دوت كوم (Sunnah.com)</span><span class="book-desc">عرض الأحاديث باللغتين العربية والإنجليزية مع الترقيم الدولي.</span><a class="link-pill" style="margin-top:8px;" href="https://sunnah.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">8. جوامع الكلم (موقع حديث)</span><span class="book-desc">منصة متقدمة لجمع الطرق وتحليل الأسانيد والعلل.</span><a class="link-pill" style="margin-top:8px;" href="https://www.al-hadith.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">5. موسوعة الحديث (إسلام ويب)</span><span class="book-desc">عرض الكتب التسعة مع الشروح المعتمدة وتراجم الرواة.</span><a class="link-pill" style="margin-top:8px;" href="https://www.islamweb.net/ar/library/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">6. سنة دوت كوم (Sunnah.com)</span><span class="book-desc">عرض الأحاديث باللغتين العربية والإنجليزية مع الترقيم الدولي.</span><a class="link-pill" style="margin-top:8px;" href="https://sunnah.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">7. تراث (جامع كتب التراث)</span><span class="book-desc">منصة بحث رقمي حديثة في كتب التراث والحديث.</span><a class="link-pill" style="margin-top:8px;" href="https://turath.io" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
                 </div>
 
                 <div class="cat-title">ثانيًا: تراجم الرواة والجرح والتعديل</div>
                 <div class="books-grid">
-                    <div class="book-card"><span class="book-title">9. موسوعة الرواة (موقع حديث)</span><span class="book-desc">البحث المباشر عن أحكام العلماء في كل راوٍ على حدة.</span><a class="link-pill" style="margin-top:8px;" href="https://hdith.com/encyclopedia/rawis" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card"><span class="book-title">10. تراجم (موسوعة التراجم)</span><span class="book-desc">أقوال أئمة الجرح والتعديل وتراجم الأعلام والرواة.</span><a class="link-pill" style="margin-top:8px;" href="https://tarajm.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card"><span class="book-title">11. شبكة الألوكة (قسم الحديث)</span><span class="book-desc">مقالات وأبحاث محكّمة في علوم الحديث والجرح والتعديل.</span><a class="link-pill" style="margin-top:8px;" href="https://www.alukah.net/sharia/0/107/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card"><span class="book-title">12. صيد الفوائد (قسم الحديث)</span><span class="book-desc">مواد تعليمية وبحوث في التخريج ومصطلح الحديث.</span><a class="link-pill" style="margin-top:8px;" href="https://www.saaid.org/hadith/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card"><span class="book-title">13. موقع طريق الإسلام (الحديث)</span><span class="book-desc">دروس صوتية ومكتوبة في شروح الحديث وعلومه.</span><a class="link-pill" style="margin-top:8px;" href="https://ar.islamway.net/scholar/hadith" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card"><span class="book-title">8. موسوعة الرواة (موقع حديث)</span><span class="book-desc">البحث المباشر عن أحكام العلماء في كل راوٍ على حدة.</span><a class="link-pill" style="margin-top:8px;" href="https://hdith.com/encyclopedia/rawis" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card"><span class="book-title">9. تراجم (موسوعة التراجم)</span><span class="book-desc">أقوال أئمة الجرح والتعديل وتراجم الأعلام والرواة.</span><a class="link-pill" style="margin-top:8px;" href="https://tarajm.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card"><span class="book-title">10. شبكة الألوكة (قسم الحديث)</span><span class="book-desc">مقالات وأبحاث محكّمة في علوم الحديث والجرح والتعديل.</span><a class="link-pill" style="margin-top:8px;" href="https://www.alukah.net/sharia/0/107/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card"><span class="book-title">11. صيد الفوائد (قسم الحديث)</span><span class="book-desc">مواد تعليمية وبحوث في التخريج ومصطلح الحديث.</span><a class="link-pill" style="margin-top:8px;" href="https://www.saaid.org/hadith/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
                 </div>
 
-                <div class="cat-title">ثالثًا: الشروح الحديثة والأكاديميات والكتب الرقمية</div>
+                <div class="cat-title">ثالثًا: الشروح الحديثية والمكتبات الرقمية</div>
                 <div class="books-grid">
-                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">14. الموسوعة الحديثية (ابن باز)</span><span class="book-desc">شرح وتعليق سماحة الشيخ ابن باز على الأحاديث.</span><a class="link-pill" style="margin-top:8px;" href="https://binbaz.org.sa/hadiths" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">15. موقع الشيخ الألباني</span><span class="book-desc">أحكام وتخريجات الإمام الألباني وبحوثه الحديثية.</span><a class="link-pill" style="margin-top:8px;" href="https://www.alalbany.net" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">16. الموسوعة الحديثية (حديث شريف)</span><span class="book-desc">تصفح سهل للأحاديث الصحيحة وشروحها المبسطة.</span><a class="link-pill" style="margin-top:8px;" href="https://hadith.net" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">17. موقع سُنّة (النسخة العربية)</span><span class="book-desc">أرشيف رقمي ضخم لكتب السنة النبوية الشريفة.</span><a class="link-pill" style="margin-top:8px;" href="https://www.islammessage.org" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">18. المكتبة الوقفية</span><span class="book-desc">تحميل أصول كتب الحديث والتخريج بصيغة PDF.</span><a class="link-pill" style="margin-top:8px;" href="https://waqfeya.net" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">19. مكتبة نور (قسم الحديث)</span><span class="book-desc">مصادر وكتب حديثية متنوعة للقراءة والتحميل.</span><a class="link-pill" style="margin-top:8px;" href="https://www.noor-book.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">20. الموسوعة الإسلامية (حديث)</span><span class="book-desc">موسوعة تعليمية شاملة لعلم الحديث والمصطلح.</span><a class="link-pill" style="margin-top:8px;" href="https://hadeethenc.com/ar/home" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">21. موقع الإسلام سؤال وجواب</span><span class="book-desc">إجابات علمية موثّقة تتضمن تخريج الأحاديث ودرجاتها.</span><a class="link-pill" style="margin-top:8px;" href="https://islamqa.info/ar" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">22. منصة مُتّقن / إثراء المتون</span><span class="book-desc">مواد تدريبية لحفظ المتون الحديثية وفهمها.</span><a class="link-pill" style="margin-top:8px;" href="https://www.mutoon.org" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">23. أرشيف الإنترنت (كتب التراث)</span><span class="book-desc">نسخ مصوّرة من أمهات كتب التخريج والعلل.</span><a class="link-pill" style="margin-top:8px;" href="https://archive.org" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">24. جامع الكتب الإسلامية (تراث)</span><span class="book-desc">منصة بحث رقمي حديثة في كتب التراث والحديث.</span><a class="link-pill" style="margin-top:8px;" href="https://turath.io" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
-                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">25. موقع الحافظ بن حجر / شروح السنة</span><span class="book-desc">مرجع رقمي للمتون النبوية الموثقة وشروحها.</span><a class="link-pill" style="margin-top:8px;" href="https://www.hadithportal.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">12. الموسوعة الحديثية (ابن باز)</span><span class="book-desc">شرح وتعليق سماحة الشيخ ابن باز على الأحاديث.</span><a class="link-pill" style="margin-top:8px;" href="https://binbaz.org.sa/hadiths" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">13. موقع الشيخ الألباني</span><span class="book-desc">أحكام وتخريجات الإمام الألباني وبحوثه الحديثية.</span><a class="link-pill" style="margin-top:8px;" href="https://www.alalbany.net" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">14. موسوعة الأحاديث النبوية</span><span class="book-desc">موسوعة تعليمية شاملة لمتون الأحاديث وشروحها الموثّقة.</span><a class="link-pill" style="margin-top:8px;" href="https://hadeethenc.com/ar/home" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">15. الإسلام سؤال وجواب</span><span class="book-desc">إجابات علمية موثّقة تتضمن تخريج الأحاديث ودرجاتها.</span><a class="link-pill" style="margin-top:8px;" href="https://islamqa.info/ar" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">16. المكتبة الوقفية</span><span class="book-desc">تحميل أصول كتب الحديث والتخريج بصيغة PDF.</span><a class="link-pill" style="margin-top:8px;" href="https://waqfeya.net" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">17. مكتبة نور</span><span class="book-desc">مصادر وكتب حديثية متنوعة للقراءة والتحميل.</span><a class="link-pill" style="margin-top:8px;" href="https://www.noor-book.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">18. أرشيف الإنترنت (Archive)</span><span class="book-desc">نسخ مصوّرة من أمهات كتب التخريج والعلل.</span><a class="link-pill" style="margin-top:8px;" href="https://archive.org" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
                 </div>
+            </div>
+        </div>
+
+        <!-- الصفحة الرابعة: واجهة تطبيقات المواقع (أيقونات مربعة بالاسم فقط) -->
+        <div id="apps-tab" class="tab-panel">
+            <div class="content">
+                <div class="step-header" style="margin-top: 0;">
+                    <div class="step-icon">📱</div>
+                    <h2>تطبيق المواقع الحديثية (18)</h2>
+                </div>
+                <div id="app-launcher-grid" class="app-launcher-grid"></div>
             </div>
         </div>
 
@@ -1181,7 +1281,7 @@
             }
 
             text += `----------------------------------------\n`;
-            text += `المطلوب:\n«اعمل تطبيقًا من حديثٍ ظُنَّ تفرُّده؛ يبدأ بالحديث وإسناده، ثم تحته أقوال العلماء في رجاله، ثم بعد ذلك المتابعة: يذكر الحديث وإسناد المتابعة وأقوال العلماء في رجال الإسناد الذين لم يُذكروا في الحديث الأول، وبيِّن بالتشجير العلاقة بين الأصل والمتابعة، وهكذا افعل لبقية المتابعات والشواهد حتى يكتمل، ثم قدّم تشجيرًا جامعًا وجدولًا منظمًا للجميع.»`;
+            text += `المطلوب:\n«اعمل تطبيقًا من حديثٍ ظُنَّ تفرُّده؛ يبدأ بالحديث الأصل وإسناده، ثم تحته أقوال العلماء في رجاله، ثم بعد ذلك المتابعات: يذكر الحديث وإسناد كل متابعة وأقوال العلماء في رجال الإسناد الذين لم يُذكروا في الحديث الأول، وبيِّن بالتشجير العلاقة بين الأصل والمتابعة، ثم بعد ذلك الشواهد: يذكر الحديث وإسناد كل شاهد وأقوال العلماء في رجاله الذين لم يُذكروا، وبيِّن بالتشجير العلاقة بين الأصل والشاهد، وهكذا حتى تكتمل جميع المتابعات والشواهد، ثم قدّم تشجيرًا جامعًا وجدولًا منظمًا للجميع.»`;
 
             return text;
         }
@@ -1215,6 +1315,49 @@
             preview.style.display = 'none';
             preview.textContent = '';
         }
+        // بناء شبكة أيقونات التطبيقات المربعة من المواقع الـ 18 نفسها (الاسم فقط بدون وصف)
+        (function renderAppLauncher() {
+            const grid = document.getElementById('app-launcher-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const palettes = [
+                'linear-gradient(135deg, #0F2942, #1E4976)',
+                'linear-gradient(135deg, #0D9488, #0F766E)',
+                'linear-gradient(135deg, #D97706, #B45309)',
+                'linear-gradient(135deg, #2563EB, #1D4ED8)',
+                'linear-gradient(135deg, #7C3AED, #5B21B6)',
+                'linear-gradient(135deg, #059669, #047857)',
+                'linear-gradient(135deg, #DC2626, #991B1B)',
+                'linear-gradient(135deg, #0284C7, #0369A1)'
+            ];
+
+            const cards = document.querySelectorAll('#sites-tab .book-card');
+            cards.forEach((card, idx) => {
+                const rawTitle = (card.querySelector('.book-title')?.textContent || '').replace(/^\d+\.\s*/, '').trim();
+                const url = card.querySelector('a[href]')?.getAttribute('href') || '#';
+                const shortGlyph = rawTitle.replace(/[^\u0600-\u06FFA-Za-z]/g, '').slice(0, 2) || String(idx + 1);
+
+                const tile = document.createElement('a');
+                tile.className = 'app-tile';
+                tile.href = url;
+                tile.target = '_blank';
+                tile.rel = 'noopener';
+
+                const iconBox = document.createElement('div');
+                iconBox.className = 'app-icon-box';
+                iconBox.style.background = palettes[idx % palettes.length];
+                iconBox.textContent = shortGlyph;
+
+                const nameEl = document.createElement('span');
+                nameEl.className = 'app-name';
+                nameEl.textContent = rawTitle;
+
+                tile.appendChild(iconBox);
+                tile.appendChild(nameEl);
+                grid.appendChild(tile);
+            });
+        })();
     </script>
 </body>
 </html>
