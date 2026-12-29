@@ -675,6 +675,7 @@
     <nav class="navbar">
         <button class="nav-btn active" onclick="switchTab('guide-tab', this)">📖 الدليل المنهجي والكتب</button>
         <button class="nav-btn" onclick="switchTab('form-tab', this)">📝 نموذج التجميع والنسخ لـ DeepSeek</button>
+        <button class="nav-btn" onclick="switchTab('sites-tab', this)">🌐 المواقع الحديثية (25)</button>
     </nav>
 
     <!-- شريط التحكم العلوي (يُخفى عند الطباعة) -->
@@ -1008,6 +1009,56 @@
 
                 <!-- معاينة النص المجمع -->
                 <div id="output-preview" class="preview-box"></div>
+            </div>
+        </div>
+
+        <!-- الصفحة الثالثة: دليل 25 موقعاً حديثياً موثوقاً -->
+        <div id="sites-tab" class="tab-panel">
+            <div class="content">
+                <div class="step-header" style="margin-top: 0;">
+                    <div class="step-icon">🌐</div>
+                    <h2>دليل 25 موقعًا حديثيًا موثوقًا (اضغط لفتح الموقع في نافذة جديدة)</h2>
+                </div>
+                <p style="color: var(--slate-700); margin-bottom: 18px;">
+                    مجموعة منتقاة من أهم المواقع والمنصات الحقيقية المعتمدة في التخريج، وجمع الطرق، ودراسة الأسانيد، وتراجم الرواة، والشروح الحديثية:
+                </p>
+
+                <div class="cat-title">أولًا: منصات التخريج والموسوعات الجامعة</div>
+                <div class="books-grid">
+                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">1. الدرر السنية (الموسوعة الحديثية)</span><span class="book-desc">أشهر موقع للتخريج ومعرفة درجة الحديث وأقوال المحدثين.</span><a class="link-pill" style="margin-top:8px;" href="https://dorar.net/hadith" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">2. موقع حديث (موسوعة الحديث)</span><span class="book-desc">بحث شامل في الأحاديث مع موسوعة الرواة والأسانيد.</span><a class="link-pill" style="margin-top:8px;" href="https://hdith.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">3. المكتبة الشاملة</span><span class="book-desc">أكبر مكتبة إلكترونية للبحث في أصول كتب الحديث والتخريج.</span><a class="link-pill" style="margin-top:8px;" href="https://shamela.ws" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">4. الباحث الحديثي</span><span class="book-desc">محرك بحث سريع وميسّر للتحقق من الأحاديث ودرجاتها.</span><a class="link-pill" style="margin-top:8px;" href="https://sunnah.one" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">5. الجامع الكامل للحديث الصحيح</span><span class="book-desc">منصة تضم دواوين السنة وكتب التخريج والبحث المتقدم.</span><a class="link-pill" style="margin-top:8px;" href="https://www.jamiehadith.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">6. موسوعة الحديث (إسلام ويب)</span><span class="book-desc">عرض الكتب التسعة مع الشروح المعتمدة وتراجم الرواة.</span><a class="link-pill" style="margin-top:8px;" href="https://www.islamweb.net/ar/library/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">7. سنة دوت كوم (Sunnah.com)</span><span class="book-desc">عرض الأحاديث باللغتين العربية والإنجليزية مع الترقيم الدولي.</span><a class="link-pill" style="margin-top:8px;" href="https://sunnah.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--teal);"><span class="book-title">8. جوامع الكلم (موقع حديث)</span><span class="book-desc">منصة متقدمة لجمع الطرق وتحليل الأسانيد والعلل.</span><a class="link-pill" style="margin-top:8px;" href="https://www.al-hadith.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                </div>
+
+                <div class="cat-title">ثانيًا: تراجم الرواة والجرح والتعديل</div>
+                <div class="books-grid">
+                    <div class="book-card"><span class="book-title">9. موسوعة الرواة (موقع حديث)</span><span class="book-desc">البحث المباشر عن أحكام العلماء في كل راوٍ على حدة.</span><a class="link-pill" style="margin-top:8px;" href="https://hdith.com/encyclopedia/rawis" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card"><span class="book-title">10. تراجم (موسوعة التراجم)</span><span class="book-desc">أقوال أئمة الجرح والتعديل وتراجم الأعلام والرواة.</span><a class="link-pill" style="margin-top:8px;" href="https://tarajm.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card"><span class="book-title">11. شبكة الألوكة (قسم الحديث)</span><span class="book-desc">مقالات وأبحاث محكّمة في علوم الحديث والجرح والتعديل.</span><a class="link-pill" style="margin-top:8px;" href="https://www.alukah.net/sharia/0/107/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card"><span class="book-title">12. صيد الفوائد (قسم الحديث)</span><span class="book-desc">مواد تعليمية وبحوث في التخريج ومصطلح الحديث.</span><a class="link-pill" style="margin-top:8px;" href="https://www.saaid.org/hadith/" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card"><span class="book-title">13. موقع طريق الإسلام (الحديث)</span><span class="book-desc">دروس صوتية ومكتوبة في شروح الحديث وعلومه.</span><a class="link-pill" style="margin-top:8px;" href="https://ar.islamway.net/scholar/hadith" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                </div>
+
+                <div class="cat-title">ثالثًا: الشروح الحديثة والأكاديميات والكتب الرقمية</div>
+                <div class="books-grid">
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">14. الموسوعة الحديثية (ابن باز)</span><span class="book-desc">شرح وتعليق سماحة الشيخ ابن باز على الأحاديث.</span><a class="link-pill" style="margin-top:8px;" href="https://binbaz.org.sa/hadiths" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">15. موقع الشيخ الألباني</span><span class="book-desc">أحكام وتخريجات الإمام الألباني وبحوثه الحديثية.</span><a class="link-pill" style="margin-top:8px;" href="https://www.alalbany.net" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">16. الموسوعة الحديثية (حديث شريف)</span><span class="book-desc">تصفح سهل للأحاديث الصحيحة وشروحها المبسطة.</span><a class="link-pill" style="margin-top:8px;" href="https://hadith.net" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">17. موقع سُنّة (النسخة العربية)</span><span class="book-desc">أرشيف رقمي ضخم لكتب السنة النبوية الشريفة.</span><a class="link-pill" style="margin-top:8px;" href="https://www.islammessage.org" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">18. المكتبة الوقفية</span><span class="book-desc">تحميل أصول كتب الحديث والتخريج بصيغة PDF.</span><a class="link-pill" style="margin-top:8px;" href="https://waqfeya.net" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">19. مكتبة نور (قسم الحديث)</span><span class="book-desc">مصادر وكتب حديثية متنوعة للقراءة والتحميل.</span><a class="link-pill" style="margin-top:8px;" href="https://www.noor-book.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">20. الموسوعة الإسلامية (حديث)</span><span class="book-desc">موسوعة تعليمية شاملة لعلم الحديث والمصطلح.</span><a class="link-pill" style="margin-top:8px;" href="https://hadeethenc.com/ar/home" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">21. موقع الإسلام سؤال وجواب</span><span class="book-desc">إجابات علمية موثّقة تتضمن تخريج الأحاديث ودرجاتها.</span><a class="link-pill" style="margin-top:8px;" href="https://islamqa.info/ar" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">22. منصة مُتّقن / إثراء المتون</span><span class="book-desc">مواد تدريبية لحفظ المتون الحديثية وفهمها.</span><a class="link-pill" style="margin-top:8px;" href="https://www.mutoon.org" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">23. أرشيف الإنترنت (كتب التراث)</span><span class="book-desc">نسخ مصوّرة من أمهات كتب التخريج والعلل.</span><a class="link-pill" style="margin-top:8px;" href="https://archive.org" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">24. جامع الكتب الإسلامية (تراث)</span><span class="book-desc">منصة بحث رقمي حديثة في كتب التراث والحديث.</span><a class="link-pill" style="margin-top:8px;" href="https://turath.io" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                    <div class="book-card" style="border-right-color: var(--gold);"><span class="book-title">25. موقع الحافظ بن حجر / شروح السنة</span><span class="book-desc">مرجع رقمي للمتون النبوية الموثقة وشروحها.</span><a class="link-pill" style="margin-top:8px;" href="https://www.hadithportal.com" target="_blank" rel="noopener">فتح الموقع ↗</a></div>
+                </div>
             </div>
         </div>
 
